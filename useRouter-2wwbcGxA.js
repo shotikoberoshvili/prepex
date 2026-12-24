@@ -1,0 +1,15 @@
+import {
+    a as e
+} from "./rolldown-runtime-BWaJ3C7D.js";
+import {
+    n as t
+} from "./jsx-runtime-DUvS0D8h.js";
+var n = e(t(), 1),
+    r = n.createContext(null);
+
+function i(e) {
+    return n.useContext(r)
+}
+export {
+    r as n, i as t
+};

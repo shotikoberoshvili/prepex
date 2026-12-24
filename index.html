@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        (function() {
+            var o = Storage.prototype.removeItem;
+            Storage.prototype.removeItem = function(k) {
+                if (k === 'base44_access_token') {
+                    try {
+                        var t = this.getItem(k);
+                        t && (document.cookie = 'base44_sign_out_token=' + encodeURIComponent(t) + ';path=/api/apps/auth/logout;max-age=60' + (location.protocol !== 'https:' ? ';SameSite=Strict' : window.top !== window.self ? ';SameSite=None;Secure;Partitioned' : ';SameSite=Strict;Secure'))
+                    } catch (e) {}
+                }
+                return o.call(this, k)
+            }
+        })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link as="image" href="https://media.base44.com/images/public/user_6b259f0b88bd190fb0bc0d43/a99088558ce5949db1cbed68d275dce9_logoprepex.png" rel="preload" />
+    <link data-precedence="default" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&amp;family=Noto+Serif+Georgian:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link data-precedence="default" href="/assets/index-BkpHqkuo.css" rel="stylesheet" />
+    <title>PREPEX — მოემზადე უფრო ჭკვიანურად</title>
+    <meta content="PREPEX — მოემზადე უფრო ჭკვიანურად" property="og:title" />
+    <meta content="ივარჯიშე, გაიაზრე, აღმოაჩინე შეცდომები და მიუახლოვდი შენს მიზანს." property="og:description" />
+    <meta content="website" property="og:type" />
+    <meta content="ქართული ენისა და ლიტერატურის მომზადება ეროვნული გამოცდებისთვის: სავარჯიშოები, სრული გამოცდის სიმულაცია და პროგრესის თვალყურის დევნება." name="description" />
+    <link href="/assets/index-BnKzpX9I.js" rel="modulepreload" />
+    <link href="/assets/rolldown-runtime-BWaJ3C7D.js" rel="modulepreload" />
+    <link href="/assets/jsx-runtime-DUvS0D8h.js" rel="modulepreload" />
+    <link href="/assets/createServerFn-PIEGNK4d.js" rel="modulepreload" />
+    <link href="/assets/not-found-i5RsCZif.js" rel="modulepreload" />
+    <link href="/assets/invariant-CgFvOqN2.js" rel="modulepreload" />
+    <link href="/assets/link-Cl07LY_5.js" rel="modulepreload" />
+    <link href="/assets/matchContext-Gl_s-iSA.js" rel="modulepreload" />
+    <link href="/assets/auth-middleware-BVyE2ORj.js" rel="modulepreload" />
+    <link href="/assets/useQuery-rTF_ki8_.js" rel="modulepreload" />
+    <link href="/assets/useRouter-2wwbcGxA.js" rel="modulepreload" />
+    <link href="/assets/preload-helper-CyaKG6Ra.js" rel="modulepreload" />
+    <link href="/assets/useMatch-BIGSR72I.js" rel="modulepreload" />
+    <link href="/assets/dist-I3BEBykG.js" rel="modulepreload" />
+    <link href="/assets/dist-Xdu540Lp.js" rel="modulepreload" />
+    <link href="/assets/utils-FREdMtAG.js" rel="modulepreload" />
+    <link href="/assets/dist-Cj712CnX.js" rel="modulepreload" />
+    <link href="/assets/_site-B1oOKwGY.js" rel="modulepreload" />
+    <link href="/assets/SiteLayout-CG2UPzRe.js" rel="modulepreload" />
+    <link href="/assets/_site-9BAIZfYk.js" rel="modulepreload" />
+    <link href="/assets/Hero-CadugJPH.js" rel="modulepreload" />
+    <link href="/assets/ModuleCards-BCGXRpTw.js" rel="modulepreload" />
+    <link href="/assets/proxy-CDbJP_nf.js" rel="modulepreload" />
+    <link href="/assets/timer-C0oKAz7K.js" rel="modulepreload" />
+    <link href="/assets/list-checks-Dq7j10YJ.js" rel="modulepreload" />
+    <link href="/assets/save-BGZxVXEm.js" rel="modulepreload" />
+    <link href="/assets/ExamCountdown-Bch5OS7X.js" rel="modulepreload" />
+    <link href="/assets/rotate-ccw-GR5G6SgZ.js" rel="modulepreload" />
+    <link href="/assets/shield-check-OMgafpaW.js" rel="modulepreload" />
+    <link href="/assets/dist-C3Q61IKC.js" rel="modulepreload" />
+    <link href="/assets/dist-DAxLdZJP.js" rel="modulepreload" />
+    <link href="/assets/dist-Bh780aWy.js" rel="modulepreload" />
+    <link href="/assets/content-BmASjq5h.js" rel="modulepreload" />
+    <link href="/assets/useMyData-D8KohJfz.js" rel="modulepreload" />
+    <link href="/assets/ContentCard-Cem7gpiQ.js" rel="modulepreload" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://media.base44.com/images/public/6b29080c5965b7264b25615d/6c0f1463658a178adbb3d8527b7ae464_logo.png/v1/fit/w_180,h_180/6c0f1463658a178adbb3d8527b7ae464_logo.png" rel="icon" />
+    <script>
+        (function() {
+            var CLOSED_KEY = 'b44_demo_banner_closed';
+            var token = null;
+            try {
+                // The first load still carries the token in the URL: the SDK stores it after this runs.
+                token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');
+            } catch (e) {}
+            var claims = null;
+            try {
+                var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+                claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));
+            } catch (e) {}
+            if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;
+            try {
+                if (sessionStorage.getItem(CLOSED_KEY)) return;
+            } catch (e) {}
+
+            var show = function() {
+                var bar = document.createElement('div');
+                bar.setAttribute('role', 'status');
+                bar.setAttribute('data-testid', 'b44-demo-banner');
+                bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;' +
+                    'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#18181b;color:#fafafa;' +
+                    'font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+                var text = document.createElement('span');
+                text.style.flex = '1';
+                text.textContent = "This is a demo. File uploads, generating text or images, and payments work once you use the template.";
+                var cta = document.createElement('a');
+                cta.href = "https://app.base44.com/remix-app/6b29080c5965b7264b25615d";
+                cta.target = '_top';
+                cta.setAttribute('data-testid', 'b44-demo-banner-use-template');
+                cta.textContent = "Use template";
+                cta.style.cssText = 'flex:none;padding:6px 12px;border-radius:8px;background:#fafafa;color:#18181b;font-weight:600;text-decoration:none;white-space:nowrap';
+                var close = document.createElement('button');
+                close.type = 'button';
+                close.setAttribute('aria-label', 'Close');
+                close.textContent = '\u00d7';
+                close.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px';
+                var dismiss = function() {
+                    bar.remove();
+                    observer.disconnect();
+                    window.removeEventListener('resize', place);
+                    try {
+                        sessionStorage.setItem(CLOSED_KEY, '1');
+                    } catch (e) {}
+                };
+                close.onclick = dismiss;
+                bar.appendChild(text);
+                bar.appendChild(cta);
+                bar.appendChild(close);
+                document.body.appendChild(bar);
+                // The "Edit with Base44" badge sits in the same corner on narrow screens: stand above it while it shows.
+                var place = function() {
+                    var badge = document.getElementById('base44-edit-badge');
+                    var b = badge && badge.getBoundingClientRect();
+                    var r = bar.getBoundingClientRect();
+                    var overlaps = b && b.height && b.left < r.right && b.right > r.left;
+                    bar.style.bottom = (overlaps ? Math.max(16, window.innerHeight - b.top + 8) : 16) + 'px';
+                };
+                place();
+                var observer = new MutationObserver(place);
+                observer.observe(document.body, {
+                    childList: true
+                });
+                window.addEventListener('resize', place);
+                // On a phone it covers the app's own bottom controls (a nav bar, an add button): show it once, then step aside.
+                if (window.innerWidth <= 640) setTimeout(dismiss, 10000);
+            };
+            if (document.body) show();
+            else document.addEventListener('DOMContentLoaded', show);
+        })();
+    </script>
+    <script async="true" data-app-id="6b29080c5965b7264b25615d" data-platform-url="https://app.base44.com" src="/static/js/badge.js"></script>
+    <meta content="on" name="base44-analytics" />
+    <script id="b44-consent-listener">
+        (function() {
+            if (window.__b44Consent) return;
+            var state = {};
+            var listeners = [];
+
+            function notify(listener) {
+                try {
+                    (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+                } catch (e) {}
+            }
+
+            function read(entry) {
+                if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+                for (var category in entry[2]) {
+                    state[category] = entry[2][category];
+                    for (var i = 0; i < listeners.length; i++) {
+                        if (listeners[i].category === category) notify(listeners[i]);
+                    }
+                }
+            }
+            var dataLayer = (window.dataLayer = window.dataLayer || []);
+            // The banner may have restored the visitor's saved choice before this script ran.
+            for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+            var push = dataLayer.push;
+            dataLayer.push = function() {
+                var result = push.apply(dataLayer, arguments);
+                for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+                return result;
+            };
+            window.__b44Consent = {
+                on: function(category, grant, revoke) {
+                    var listener = {
+                        category: category,
+                        grant: grant,
+                        revoke: revoke
+                    };
+                    listeners.push(listener);
+                    if (category in state) notify(listener);
+                },
+            };
+        })();
+    </script>
+    <meta content="on" data-source="default" name="base44-visitor-tracking" />
+    <script id="b44-visitor-tracking">
+        (function() {
+            try {
+                if (window.top !== window) return;
+                var CONSENT_CATEGORY = "analytics_storage";
+                var attributes = "; Path=/; Secure; SameSite=Lax";
+                var keep = "; Max-Age=2592000" + attributes;
+                // Read now: the app's router may drop ?ref= before the visitor consents.
+                var referrerId = new URLSearchParams(window.location.search).get("ref");
+                var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+
+                function write() {
+                    if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+                        document.cookie = "base44_referrer_id=" + referrerId + keep;
+                    }
+                    // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+                    var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+                    if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+                        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+                    }
+                }
+
+                function clear() {
+                    document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+                    document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+                }
+                var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+                var signal = navigator.globalPrivacyControl;
+                // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+                var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+                if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+                    optOut = signal || navigator.doNotTrack === "1";
+                }
+                if (optOut) {
+                    clear();
+                } else if (meta && meta.content === "consent") {
+                    window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+                } else {
+                    write();
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body data-react-root="true">
+    <!--$-->
+    <div class="min-h-screen bg-background">
+        <header class="sticky top-0 z-40 border-b border-border/70 bg-[#F7F5EC]/85 backdrop-blur-md">
+            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6"><a aria-label="PREPEX" class="active" href="/" data-status="active" aria-current="page"><span class="flex items-center gap-2.5"><img src="https://media.base44.com/images/public/user_6b259f0b88bd190fb0bc0d43/a99088558ce5949db1cbed68d275dce9_logoprepex.png" alt="PREPEX" class="h-10 w-10 rounded-xl bg-white object-contain"/><span class="font-heading text-xl font-bold tracking-wide text-[#214C38]">PREPEX</span></span></a>
+                <nav
+                    class="hidden items-center gap-1 lg:flex" aria-label="მთავარი ნავიგაცია"><a class="rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD] rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD] bg-[#DDEBDD]" href="/" data-status="active" aria-current="page">მთავარი</a>
+                    <a
+                        class="rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD]" href="/practice">პრაქტიკა</a><a class="rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD]" href="/exam-simulator">გამოცდის სიმულაცია</a><a class="rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD]"
+                            href="/about">ჩვენ შესახებ</a><a class="rounded-full px-3 py-2 text-sm font-medium text-[#26372D] transition hover:bg-[#DDEBDD]" href="/contact">კონტაქტი</a></nav>
+                        <div class="hidden items-center gap-2 lg:flex"><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 rounded-full"
+                                href="/login">შესვლა</a><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 rounded-full"
+                                href="/register">რეგისტრაცია</a></div><button class="rounded-full p-2 lg:hidden" aria-label="მენიუ" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div>
+        </header>
+        <main>
+            <section class="relative overflow-hidden">
+                <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#DDEBDD] blur-3xl" aria-hidden="true"></div>
+                <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-24 grid items-center gap-8 lg:grid-cols-2">
+                    <div class="" style="opacity:0;transform:translateY(20px)"><span class="inline-flex items-center gap-2 rounded-full bg-[#DDEBDD] px-4 py-1.5 text-sm font-medium text-[#214C38]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-4 w-4"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>მოემზადე უფრო ჭკვიანურად</span>
+                        <h1
+                            class="mt-5 font-heading text-4xl font-bold leading-tight text-[#214C38] sm:text-5xl lg:text-[3.4rem]">მოემზადე გამოცდებისთვის უფრო ჭკვიანურად.</h1>
+                            <p class="mt-5 text-lg leading-relaxed text-[#778278] max-w-xl">PREPEX გეხმარება ქართულ ენასა და ლიტერატურაში მომზადებაში — ივარჯიშე, გაიაზრე, აღმოაჩინე შეცდომები და მიუახლოვდი შენს მიზანს.</p>
+                            <div class="mt-8 flex flex-wrap gap-3 "><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 rounded-full px-7"
+                                    href="/register">დაიწყე სწავლა</a><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border shadow-sm hover:bg-accent hover:text-accent-foreground h-10 rounded-full border-[#347653]/40 bg-white/60 px-7"
+                                    href="/about">გაიგე მეტი</a></div>
+                    </div>
+                    <div class="">
+                        <div class="relative flex min-h-[340px] items-center justify-center">
+                            <div class="absolute h-72 w-72 rounded-full bg-[#DDEBDD] sm:h-96 sm:w-96" aria-hidden="true"></div>
+                            <div class="absolute left-4 top-8 rounded-2xl bg-white p-3 shadow-lg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open h-6 w-6 text-[#347653]"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></div>
+                            <div
+                                class="absolute bottom-10 right-4 rounded-2xl bg-white p-3 shadow-lg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star h-6 w-6 text-[#347653]"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+                        <div
+                            class="flex items-end gap-2 relative flex-col items-center sm:flex-row">
+                            <div class="relative shrink-0" role="img" aria-label="პიპო" style="width:260px;height:260px"><svg viewBox="0 0 240 240" width="100%" height="100%"><defs><linearGradient id="pp-body" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#A2BFA3"></stop><stop offset="52%" stop-color="#82A488"></stop><stop offset="100%" stop-color="#5F7F66"></stop></linearGradient><linearGradient id="pp-muzzle" x1="0.3" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#FCF7EB"></stop><stop offset="100%" stop-color="#EFE6D2"></stop></linearGradient><radialGradient id="pp-shine" cx="0.4" cy="0.3" r="0.65"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient><radialGradient id="pp-bloom" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#FFE9B0" stop-opacity="0.5"></stop><stop offset="68%" stop-color="#FFD37A" stop-opacity="0.12"></stop><stop offset="100%" stop-color="#FFD37A" stop-opacity="0"></stop></radialGradient></defs><ellipse cx="120" cy="214" rx="52" ry="7" fill="#2F3A31" opacity="0.12"></ellipse><ellipse cx="56" cy="160" rx="17" ry="25" fill="#6E9276"></ellipse><ellipse cx="184" cy="160" rx="17" ry="25" fill="#6E9276"></ellipse><ellipse cx="101" cy="205" rx="16" ry="11" fill="#4E6F55"></ellipse><ellipse cx="139" cy="205" rx="16" ry="11" fill="#4E6F55"></ellipse><path d="M120 42 C 74 42 48 80 48 128 C 48 180 82 210 120 210 C 158 210 192 180 192 128 C 192 80 166 42 120 42 Z" fill="url(#pp-body)"></path><ellipse cx="120" cy="188" rx="52" ry="26" fill="#4E6F55" opacity="0.16"></ellipse><ellipse cx="92" cy="80" rx="30" ry="20" fill="url(#pp-shine)" transform="rotate(-18 92 80)"></ellipse><path d="M120 42 C 74 42 48 80 48 128" fill="none" stroke="#D8E9CF" stroke-width="3" stroke-linecap="round" opacity="0.32"></path><path d="M120 46 L120 30" stroke="#4E6F55" stroke-width="4.5" stroke-linecap="round"></path><path d="M119 34 C 112 18 96 11 84 16 C 85 32 100 41 117 41 Z" fill="#4E6F55"></path><path d="M123 34 C 130 16 146 9 160 14 C 159 31 143 41 126 41 Z" fill="#94B197"></path><g style="transform-origin:120px 130px;transform-box:view-box"><ellipse cx="120" cy="164" rx="46" ry="40" fill="url(#pp-muzzle)"></ellipse><ellipse cx="68" cy="148" rx="12" ry="8.5" fill="#E4B4A3" opacity="0.45"></ellipse><ellipse cx="172" cy="148" rx="12" ry="8.5" fill="#E4B4A3" opacity="0.45"></ellipse><g><ellipse cx="96" cy="112" rx="17" ry="18.5" fill="#FFFFFF" opacity="0.97"></ellipse><ellipse cx="96" cy="112" rx="17" ry="18.5" fill="none" stroke="#2F3A31" stroke-width="1.3" opacity="0.22"></ellipse></g><g><ellipse cx="144" cy="112" rx="17" ry="18.5" fill="#FFFFFF" opacity="0.97"></ellipse><ellipse cx="144" cy="112" rx="17" ry="18.5" fill="none" stroke="#2F3A31" stroke-width="1.3" opacity="0.22"></ellipse></g><g><g><circle cx="96" cy="114" r="8.6" fill="#2F3A31"></circle><circle cx="99" cy="109.5" r="2.9" fill="#FFFFFF" opacity="0.95"></circle><circle cx="93.4" cy="118.5" r="1.5" fill="#FFFFFF" opacity="0.5"></circle></g><g><circle cx="144" cy="114" r="8.6" fill="#2F3A31"></circle><circle cx="147" cy="109.5" r="2.9" fill="#FFFFFF" opacity="0.95"></circle><circle cx="141.4" cy="118.5" r="1.5" fill="#FFFFFF" opacity="0.5"></circle></g></g><g style="transform:scaleY(0);transform-origin:120px 112px;transform-box:view-box;transition:transform 90ms ease"><ellipse cx="96" cy="112" rx="17.4" ry="19" fill="#82A488"></ellipse><ellipse cx="144" cy="112" rx="17.4" ry="19" fill="#82A488"></ellipse></g><g fill="none" stroke="#2F3A31" stroke-width="3.2" stroke-linecap="round" opacity="0.55"><path d="M85 90 q11 -7 23 -3"></path><path d="M132 87 q12 -4 23 3"></path></g><path d="M108 158 q12 12 24 0" fill="none" stroke="#2F3A31" stroke-width="3.6" stroke-linecap="round"></path></g></svg></div>
+                            <div
+                                class="relative mb-8 max-w-xs rounded-[1.25rem] rounded-bl-sm border border-[#3F4440]/15 bg-[#FBF8F0] px-4 py-3 font-heading text-sm font-medium leading-relaxed text-[#26372D] shadow-[0_10px_28px_-18px_rgba(33,76,56,0.55)]"
+                                style="opacity:0;transform:translateY(8px) scale(0.96)">გამარჯობა! მე პიპო ვარ. ერთად მოვემზადოთ?</div>
+                </div>
+    </div>
+    </div>
+    </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-[#214C38]">სასწავლო მიმართულებები</h2>
+        <p class="mt-2 max-w-2xl text-[#778278]">ექვსი მიმართულება, რომელიც ფარავს მომზადების ყველა მნიშვნელოვან ნაწილს.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-border bg-white" href="/practice/comprehension">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text h-7 w-7"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">ტექსტის გააზრება</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">წაიკითხე ტექსტი, უპასუხე კითხვებს და გაიგე, რატომ არის პასუხი სწორი.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-border bg-white" href="/practice/terminology">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages h-7 w-7"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">ტერმინოლოგია</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">ლიტერატურული და ენობრივი ტერმინების განმარტებები მაგალითებით.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-border bg-white" href="/practice/literary">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-library h-7 w-7"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">ლიტერატურული პარალელები</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">ავტორები, ნაწარმოებები და პერსონაჟები — და კავშირები მათ შორის.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-border bg-white" href="/practice/editing">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check2 h-7 w-7"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3 15 2 2 4-4"></path></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">ტექსტის რედაქტირება</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">გაასწორე შეცდომები ტექსტში და გაიგე შეფასება.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-border bg-white" href="/practice/grammar">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-spell-check h-7 w-7"><path d="m6 16 6-12 6 12"></path><path d="M8 12h8"></path><path d="m16 20 2 2 4-4"></path></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">გრამატიკა და მართლწერა</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">წესები, მაგალითები და სავარჯიშოები ქართული ენის გრამატიკაში.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+            <div style="opacity:0;transform:translateY(16px)">
+                <a class="group block h-full rounded-3xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(33,76,56,0.45)] border-[#214C38]/20 bg-gradient-to-br from-[#DDEBDD] to-[#F7F5EC]" href="/exam-simulator">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDEBDD] text-[#347653] transition group-hover:bg-[#347653] group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-timer h-7 w-7"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg></div>
+                    <h3
+                        class="mt-5 font-heading text-xl font-semibold text-[#214C38]">ერთიანი ეროვნული გამოცდის სრული სიმულაცია</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#778278]">დროით შეზღუდული სრული გამოცდა, ავტომატური შენახვითა და დეტალური შედეგებით.</p><span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#347653]">გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            </div>
+        </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div class="grid items-start gap-8 lg:grid-cols-[1.1fr_1fr]">
+            <div style="opacity:0;transform:translateY(16px)">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#347653]">გამოცდის სიმულაცია</p>
+                <h2 class="mt-2 font-heading text-3xl font-bold text-[#214C38]">სრული გამოცდა — დროით, სტრუქტურით და შედეგებით</h2>
+                <p class="mt-3 max-w-xl text-[#778278]">ერთიანი ეროვნული გამოცდის ფორმატის სავარჯიშო სიმულაცია: აირჩიე ვერსია, იმუშავე ტაიმერით და ბოლოს ნახე ზუსტი ანალიზი. ეს არის PREPEX-ის სავარჯიშო სიმულაცია და არა ოფიციალური გამოცდის ფურცელი.</p>
+                <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+                    <li class="rounded-2xl border border-border bg-white p-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-timer h-5 w-5 text-[#347653]"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg>
+                        <p
+                            class="mt-2 font-semibold text-[#214C38]">რეალური ტაიმერი</p>
+                            <p class="text-sm text-[#778278]">დრო ინახება ბაზაში — გვერდის განახლებისას ის არ იწყება თავიდან.</p>
+                    </li>
+                    <li class="rounded-2xl border border-border bg-white p-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save h-5 w-5 text-[#347653]"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
+                        <p
+                            class="mt-2 font-semibold text-[#214C38]">ავტომატური შენახვა</p>
+                            <p class="text-sm text-[#778278]">ყოველი პასუხი მაშინვე ინახება.</p>
+                    </li>
+                    <li class="rounded-2xl border border-border bg-white p-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks h-5 w-5 text-[#347653]"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
+                        <p
+                            class="mt-2 font-semibold text-[#214C38]">სრული სტრუქტურა</p>
+                            <p class="text-sm text-[#778278]">სექციები, ნუმერაცია და კითხვების ნავიგაცია.</p>
+                    </li>
+                    <li class="rounded-2xl border border-border bg-white p-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column h-5 w-5 text-[#347653]"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+                        <p
+                            class="mt-2 font-semibold text-[#214C38]">დეტალური შედეგი</p>
+                            <p class="text-sm text-[#778278]">ქულა, სექციების ანალიზი და განმარტებები.</p>
+                    </li>
+                </ul><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 mt-6 rounded-full"
+                    href="/exam-simulator">სიმულაციის გახსნა <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right ml-1 h-4 w-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
+            <div
+                class="h-44 animate-pulse rounded-[1.75rem] bg-[#DDEBDD]/60"></div>
+        </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-[#214C38]">როგორ მუშაობს PREPEX</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-3xl bg-[#DDEBDD] p-6"><span class="font-heading text-3xl font-bold text-[#347653]">1</span>
+                <h3 class="mt-2 font-semibold text-[#214C38]">აირჩიე მოდული</h3>
+                <p class="mt-1 text-sm text-[#214C38]/70">ექვსი მიმართულებიდან აირჩიე ის, რაც გჭირდება.</p>
+            </div>
+            <div class="rounded-3xl bg-[#DDEBDD] p-6"><span class="font-heading text-3xl font-bold text-[#347653]">2</span>
+                <h3 class="mt-2 font-semibold text-[#214C38]">ივარჯიშე</h3>
+                <p class="mt-1 text-sm text-[#214C38]/70">შეასრულე ტესტები და სავარჯიშოები.</p>
+            </div>
+            <div class="rounded-3xl bg-[#DDEBDD] p-6"><span class="font-heading text-3xl font-bold text-[#347653]">3</span>
+                <h3 class="mt-2 font-semibold text-[#214C38]">გაიგე შეცდომები</h3>
+                <p class="mt-1 text-sm text-[#214C38]/70">ნახე სწორი პასუხები და განმარტებები.</p>
+            </div>
+            <div class="rounded-3xl bg-[#DDEBDD] p-6"><span class="font-heading text-3xl font-bold text-[#347653]">4</span>
+                <h3 class="mt-2 font-semibold text-[#214C38]">აკონტროლე პროგრესი</h3>
+                <p class="mt-1 text-sm text-[#214C38]/70">შენს გვერდზე ყველა შედეგი ინახება.</p>
+            </div>
+        </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-[#214C38]">პლატფორმის უპირატესობები</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="flex gap-4 rounded-3xl border border-border bg-white p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check h-8 w-8 shrink-0 text-[#347653]"><path d="M12 21V7"></path><path d="m16 12 2 2 4-4"></path><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-[#214C38]">ერთიანი ბიბლიოთეკა</h3>
+                    <p class="text-sm text-[#778278]">ყველა მასალა ერთ სივრცეშია.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-border bg-white p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw h-8 w-8 shrink-0 text-[#347653]"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-[#214C38]">შეცდომებზე მუშაობა</h3>
+                    <p class="text-sm text-[#778278]">არასწორი პასუხები ავტომატურად გროვდება გასამეორებლად.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-border bg-white p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line h-8 w-8 shrink-0 text-[#347653]"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-[#214C38]">რეალური პროგრესი</h3>
+                    <p class="text-sm text-[#778278]">სტატისტიკა მხოლოდ შენი რეალური შედეგებიდან იგება.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-border bg-white p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-8 w-8 shrink-0 text-[#347653]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-[#214C38]">გამჭვირვალე წყარო</h3>
+                    <p class="text-sm text-[#778278]">ყველა მასალას აქვს მითითებული წყარო.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div class="flex items-end justify-between">
+            <h2 class="font-heading text-3xl font-bold text-[#214C38]">პოპულარული მასალები</h2><a class="text-sm font-semibold text-[#347653]" href="/practice">პრაქტიკა →</a></div>
+        <p class="mt-6 rounded-2xl border border-dashed border-border bg-white/60 p-8 text-center text-[#778278]">გამოქვეყნებული მასალა ჯერ არ არის. ის აქ ავტომატურად გამოჩნდება.</p>
+    </section>
+    <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-[#214C38]">ხშირად დასმული კითხვები</h2>
+        <div class="mt-6" data-orientation="vertical">
+            <div data-state="closed" data-orientation="vertical" class="border-b">
+                <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-_R_1kh9aq_" class="flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&amp;[data-state=open]&gt;svg]:rotate-180 text-left"
+                        data-radix-collection-item="">უფასოა თუ არა რეგისტრაცია?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
+                <div
+                    data-state="closed" id="radix-_R_9kh9aq_" hidden="" role="region" aria-labelledby="radix-_R_1kh9aq_" data-orientation="vertical" class="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+                    style="--radix-accordion-content-height:var(--radix-collapsible-content-height);--radix-accordion-content-width:var(--radix-collapsible-content-width)"></div>
+        </div>
+        <div data-state="closed" data-orientation="vertical" class="border-b">
+            <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-_R_2kh9aq_" class="flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&amp;[data-state=open]&gt;svg]:rotate-180 text-left"
+                    data-radix-collection-item="">საჭიროა თუ არა ანგარიში ვარჯიშისთვის?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
+            <div
+                data-state="closed" id="radix-_R_akh9aq_" hidden="" role="region" aria-labelledby="radix-_R_2kh9aq_" data-orientation="vertical" class="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+                style="--radix-accordion-content-height:var(--radix-collapsible-content-height);--radix-accordion-content-width:var(--radix-collapsible-content-width)"></div>
+        </div>
+        <div data-state="closed" data-orientation="vertical" class="border-b">
+            <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-_R_3kh9aq_" class="flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&amp;[data-state=open]&gt;svg]:rotate-180 text-left"
+                    data-radix-collection-item="">როგორ ფასდება ტექსტის რედაქტირება?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
+            <div
+                data-state="closed" id="radix-_R_bkh9aq_" hidden="" role="region" aria-labelledby="radix-_R_3kh9aq_" data-orientation="vertical" class="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+                style="--radix-accordion-content-height:var(--radix-collapsible-content-height);--radix-accordion-content-width:var(--radix-collapsible-content-width)"></div>
+        </div>
+        <div data-state="closed" data-orientation="vertical" class="border-b">
+            <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-_R_4kh9aq_" class="flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&amp;[data-state=open]&gt;svg]:rotate-180 text-left"
+                    data-radix-collection-item="">ოფიციალური გამოცდის მასალაა თუ არა ყველაფერი?<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
+            <div
+                data-state="closed" id="radix-_R_ckh9aq_" hidden="" role="region" aria-labelledby="radix-_R_4kh9aq_" data-orientation="vertical" class="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+                style="--radix-accordion-content-height:var(--radix-collapsible-content-height);--radix-accordion-content-width:var(--radix-collapsible-content-width)"></div>
+        </div>
+        </div>
+    </section>
+    <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <div class="rounded-[2rem] bg-[#214C38] px-6 py-12 text-center text-white">
+            <h2 class="font-heading text-3xl font-bold">დაიწყე მომზადება დღესვე</h2>
+            <p class="mx-auto mt-3 max-w-lg text-white/75">შექმენი ანგარიში და შეინახე შენი პროგრესი.</p><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 shadow h-10 px-8 mt-6 rounded-full bg-white text-[#214C38] hover:bg-[#DDEBDD]"
+                href="/register">რეგისტრაცია</a></div>
+    </section>
+    </main>
+    <footer class="mt-24 bg-[#214C38] text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+            <div class="md:col-span-2"><span class="flex items-center gap-2.5"><img src="https://media.base44.com/images/public/user_6b259f0b88bd190fb0bc0d43/a99088558ce5949db1cbed68d275dce9_logoprepex.png" alt="PREPEX" class="h-10 w-10 rounded-xl bg-white object-contain"/><span class="font-heading text-xl font-bold tracking-wide text-white">PREPEX</span></span>
+                <p
+                    class="mt-4 max-w-sm text-sm text-white/70">მოემზადე უფრო ჭკვიანურად. ქართული ენისა და ლიტერატურის მომზადების პლატფორმა ერთიანი ეროვნული გამოცდებისთვის.</p>
+                    <div class="mt-5 flex items-center gap-3"><a href="https://www.instagram.com/prepex.ge/" target="_blank" rel="noreferrer" aria-label="PREPEX Instagram" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-5 w-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+                        <a
+                            href="https://www.facebook.com/profile.php?id=61597825857546" target="_blank" rel="noreferrer" aria-label="PREPEX Facebook" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook h-5 w-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                            <a
+                                href="mailto:infoprepex@gmail.com" aria-label="ელფოსტა" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail h-5 w-5"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+                    </div><a href="mailto:infoprepex@gmail.com" class="mt-3 inline-block text-sm text-white/70 transition hover:text-white">infoprepex@gmail.com</a></div>
+            <div>
+                <h3 class="mb-3 font-semibold">მიმართულებები</h3>
+                <ul class="space-y-2 text-sm text-white/70">
+                    <li><a class="hover:text-white" href="/practice/comprehension">ტექსტის გააზრება</a></li>
+                    <li><a class="hover:text-white" href="/practice/terminology">ტერმინოლოგია</a></li>
+                    <li><a class="hover:text-white" href="/practice/literary">ლიტერატურული პარალელები</a></li>
+                    <li><a class="hover:text-white" href="/practice/editing">ტექსტის რედაქტირება</a></li>
+                    <li><a class="hover:text-white" href="/practice/grammar">გრამატიკა და მართლწერა</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-3 font-semibold">პლატფორმა</h3>
+                <ul class="space-y-2 text-sm text-white/70">
+                    <li><a class="hover:text-white" href="/practice">პრაქტიკა</a></li>
+                    <li><a class="hover:text-white" href="/exam-simulator">გამოცდის სიმულაცია</a></li>
+                    <li><a class="hover:text-white" href="/about">ჩვენ შესახებ</a></li>
+                    <li><a class="hover:text-white" href="/contact">კონტაქტი</a></li>
+                    <li><a class="hover:text-white" href="/login">შესვლა</a></li>
+                    <li><a class="hover:text-white" href="/register">რეგისტრაცია</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">© PREPEX. ყველა უფლება დაცულია.</div>
+    </footer>
+    <div class="fixed bottom-4 left-4 z-50 flex items-end gap-2 sm:bottom-6 sm:left-6"><button aria-label="PIPO-ს გახსნა" aria-expanded="false" class="relative flex h-16 w-16 items-center justify-center rounded-full border border-[#214C38]/15 bg-[#FBF8F0] shadow-[0_14px_30px_-12px_rgba(33,76,56,0.6)] transition hover:scale-105 active:scale-95"><span aria-hidden="true" class="absolute inset-0 animate-ping rounded-full bg-[#DDEBDD]/60"></span><div class="relative " role="img" aria-label="პიპო" style="width:54px;height:54px"><div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(circle at 50% 52%, rgba(255,231,168,0.2) 0%, rgba(255,206,122,0.09000000000000001) 40%, transparent 70%);filter:blur(5px)"></div><svg viewBox="0 0 240 240" width="100%" height="100%"><defs><linearGradient id="pp-body" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#A2BFA3"></stop><stop offset="52%" stop-color="#82A488"></stop><stop offset="100%" stop-color="#5F7F66"></stop></linearGradient><linearGradient id="pp-muzzle" x1="0.3" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#FCF7EB"></stop><stop offset="100%" stop-color="#EFE6D2"></stop></linearGradient><radialGradient id="pp-shine" cx="0.4" cy="0.3" r="0.65"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient><radialGradient id="pp-bloom" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#FFE9B0" stop-opacity="0.5"></stop><stop offset="68%" stop-color="#FFD37A" stop-opacity="0.12"></stop><stop offset="100%" stop-color="#FFD37A" stop-opacity="0"></stop></radialGradient></defs><ellipse cx="120" cy="214" rx="52" ry="7" fill="#2F3A31" opacity="0.12"></ellipse><circle cx="120" cy="126" r="52.8" fill="url(#pp-bloom)"></circle><ellipse cx="56" cy="160" rx="17" ry="25" fill="#6E9276"></ellipse><ellipse cx="184" cy="160" rx="17" ry="25" fill="#6E9276"></ellipse><ellipse cx="101" cy="205" rx="16" ry="11" fill="#4E6F55"></ellipse><ellipse cx="139" cy="205" rx="16" ry="11" fill="#4E6F55"></ellipse><path d="M120 42 C 74 42 48 80 48 128 C 48 180 82 210 120 210 C 158 210 192 180 192 128 C 192 80 166 42 120 42 Z" fill="url(#pp-body)"></path><ellipse cx="120" cy="188" rx="52" ry="26" fill="#4E6F55" opacity="0.16"></ellipse><ellipse cx="92" cy="80" rx="30" ry="20" fill="url(#pp-shine)" transform="rotate(-18 92 80)"></ellipse><path d="M120 42 C 74 42 48 80 48 128" fill="none" stroke="#D8E9CF" stroke-width="3" stroke-linecap="round" opacity="0.9"></path><path d="M120 46 L120 30" stroke="#4E6F55" stroke-width="4.5" stroke-linecap="round"></path><path d="M119 34 C 112 18 96 11 84 16 C 85 32 100 41 117 41 Z" fill="#4E6F55"></path><path d="M123 34 C 130 16 146 9 160 14 C 159 31 143 41 126 41 Z" fill="#94B197"></path><g style="transform-origin:120px 130px;transform-box:view-box"><ellipse cx="120" cy="164" rx="46" ry="40" fill="url(#pp-muzzle)"></ellipse><ellipse cx="68" cy="148" rx="12" ry="8.5" fill="#E4B4A3" opacity="0.51"></ellipse><ellipse cx="172" cy="148" rx="12" ry="8.5" fill="#E4B4A3" opacity="0.51"></ellipse><g><ellipse cx="96" cy="112" rx="17" ry="18.5" fill="#FFFFFF" opacity="0.97"></ellipse><ellipse cx="96" cy="112" rx="17" ry="18.5" fill="none" stroke="#2F3A31" stroke-width="1.3" opacity="0.22"></ellipse></g><g><ellipse cx="144" cy="112" rx="17" ry="18.5" fill="#FFFFFF" opacity="0.97"></ellipse><ellipse cx="144" cy="112" rx="17" ry="18.5" fill="none" stroke="#2F3A31" stroke-width="1.3" opacity="0.22"></ellipse></g><g><g><circle cx="96" cy="114" r="8.6" fill="#2F3A31"></circle><circle cx="99" cy="109.5" r="2.9" fill="#FFFFFF" opacity="0.95"></circle><circle cx="93.4" cy="118.5" r="1.5" fill="#FFFFFF" opacity="0.5"></circle></g><g><circle cx="144" cy="114" r="8.6" fill="#2F3A31"></circle><circle cx="147" cy="109.5" r="2.9" fill="#FFFFFF" opacity="0.95"></circle><circle cx="141.4" cy="118.5" r="1.5" fill="#FFFFFF" opacity="0.5"></circle></g></g><g style="transform:scaleY(0);transform-origin:120px 112px;transform-box:view-box;transition:transform 90ms ease"><ellipse cx="96" cy="112" rx="17.4" ry="19" fill="#82A488"></ellipse><ellipse cx="144" cy="112" rx="17.4" ry="19" fill="#82A488"></ellipse></g><g fill="none" stroke="#2F3A31" stroke-width="3.2" stroke-linecap="round" opacity="0.55"><path d="M85 90 q11 -7 23 -3"></path><path d="M132 87 q12 -4 23 3"></path></g><path d="M108 158 q12 12 24 0" fill="none" stroke="#2F3A31" stroke-width="3.6" stroke-linecap="round"></path></g></svg></div><span class="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#347653] text-[10px] font-bold text-white">1</span></button>
+        <button
+            class="mb-1 hidden max-w-[190px] rounded-2xl rounded-bl-sm border border-[#214C38]/10 bg-white px-3 py-2 text-left text-xs font-medium leading-snug text-[#26372D] shadow-md sm:block"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mb-1 h-3.5 w-3.5 text-[#347653]"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>გაქვს
+            კითხვა? მე აქ ვარ!</button>
+    </div>
+    </div>
+    <!--/$-->
+    <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section>
+    <script type="module">
+        if (window.self === window.top) { let lastPath = ""; // The visitor's analytics_storage choice from window.__b44Consent; null until one is known. let consentGranted = null; function getPageNameFromPath(path) { const segments = path.split("/").filter(Boolean);
+        return segments[0] || null; } // Same rules as @base44/sdk analytics. Read on every send: the server sets the meta. function analyticsMode() { const meta = document.querySelector('meta[name="base44-analytics"]'); return meta ? meta.getAttribute("content")
+        : null; } function deniedBefore() { try { return window.localStorage.getItem("base44_analytics_denied") === "1"; } catch (e) { return false; } } function mayTrack() { const mode = analyticsMode(); if (mode === "off") return false; if (mode ===
+        "consent") return consentGranted === true; if (mode === "on") return consentGranted === null ? !deniedBefore() : consentGranted; return true; } function trackPageView() { if (!mayTrack()) return; const path = window.location.pathname; if (path
+        === lastPath) return; lastPath = path; const pageName = getPageNameFromPath(path) || "home"; const appId = "6b29080c5965b7264b25615d"; if (!appId) return; fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, { method: "POST", }).catch(()
+        => {}); } const originalPushState = history.pushState.bind(history); history.pushState = function (...args) { originalPushState(...args); trackPageView(); }; const originalReplaceState = history.replaceState.bind(history); history.replaceState
+        = function (...args) { originalReplaceState(...args); trackPageView(); }; window.addEventListener("popstate", trackPageView); // A module script runs after the head's classic scripts, so the listener exists by now. // Without it, "consent" never
+        sends and "on" relies on the saved Decline only. try { if (window.__b44Consent) { window.__b44Consent.on( "analytics_storage", function () { consentGranted = true; trackPageView(); }, function () { consentGranted = false; // A later grant sends
+        the page the visitor is on, even one they saw before. lastPath = ""; } ); } } catch (e) {} trackPageView(); }
+    </script>
+    <script data-tsr-stream-part="">
+        (self.$R = self.$R || {})["tsr"] = [];
+        self.$_TSR = {
+            h() {
+                this.hydrated = !0, this.c()
+            },
+            e() {
+                this.streamEnded = !0, this.c()
+            },
+            c() {
+                this.hydrated && this.streamEnded && (delete self.$_TSR, delete self.$R.tsr)
+            },
+            p(e) {
+                this.initialized ? e() : this.buffer.push(e)
+            },
+            buffer: []
+        };
+        $_TSR.router = ($R => $R[0] = {
+            manifest: $R[1] = {
+                routes: $R[2] = {
+                    __root__: $R[3] = {
+                        preloads: $R[4] = ["/assets/index-BnKzpX9I.js", "/assets/rolldown-runtime-BWaJ3C7D.js", "/assets/jsx-runtime-DUvS0D8h.js", "/assets/createServerFn-PIEGNK4d.js", "/assets/not-found-i5RsCZif.js", "/assets/invariant-CgFvOqN2.js", "/assets/link-Cl07LY_5.js", "/assets/matchContext-Gl_s-iSA.js", "/assets/auth-middleware-BVyE2ORj.js", "/assets/useQuery-rTF_ki8_.js", "/assets/useRouter-2wwbcGxA.js", "/assets/preload-helper-CyaKG6Ra.js", "/assets/useMatch-BIGSR72I.js", "/assets/dist-I3BEBykG.js", "/assets/dist-Xdu540Lp.js", "/assets/utils-FREdMtAG.js", "/assets/dist-Cj712CnX.js"],
+                        scripts: $R[5] = [$R[6] = {
+                            attrs: $R[7] = {
+                                type: "module",
+                                async: !0,
+                                src: "/assets/index-BnKzpX9I.js"
+                            }
+                        }]
+                    },
+                    "/_site": $R[8] = {
+                        preloads: $R[9] = ["/assets/_site-B1oOKwGY.js", "/assets/SiteLayout-CG2UPzRe.js"]
+                    },
+                    "/_site/": $R[10] = {
+                        preloads: $R[11] = ["/assets/_site-9BAIZfYk.js", "/assets/Hero-CadugJPH.js", "/assets/ModuleCards-BCGXRpTw.js", "/assets/proxy-CDbJP_nf.js", "/assets/timer-C0oKAz7K.js", "/assets/list-checks-Dq7j10YJ.js", "/assets/save-BGZxVXEm.js", "/assets/ExamCountdown-Bch5OS7X.js", "/assets/rotate-ccw-GR5G6SgZ.js", "/assets/shield-check-OMgafpaW.js", "/assets/dist-C3Q61IKC.js", "/assets/dist-DAxLdZJP.js", "/assets/dist-Bh780aWy.js", "/assets/content-BmASjq5h.js", "/assets/useMyData-D8KohJfz.js", "/assets/ContentCard-Cem7gpiQ.js"]
+                    }
+                }
+            },
+            matches: $R[12] = [$R[13] = {
+                i: "__root__ ",
+                u: 1798144012767,
+                s: "success",
+                ssr: !0
+            }, $R[14] = {
+                i: " _site ",
+                u: 1798144012767,
+                s: "success",
+                ssr: !0
+            }, $R[15] = {
+                i: " _site  ",
+                u: 1798144012809,
+                s: "success",
+                l: null,
+                ssr: !0
+            }],
+            dehydratedData: $R[16] = {
+                query: $R[17] = {
+                    stream: $R[18] = ($R[19] = (stream) => new ReadableStream({
+                        start(controller) {
+                            stream.on({
+                                next(value) {
+                                    try {
+                                        controller.enqueue(value);
+                                    } catch (_error) {}
+                                },
+                                throw (value) {
+                                    controller.error(value);
+                                },
+                                return () {
+                                    try {
+                                        controller.close();
+                                    } catch (_error) {}
+                                }
+                            });
+                        }
+                    }))($R[20] = ($R[21] = () => {
+                        const buffer = [];
+                        const listeners = [];
+                        let alive = true;
+                        let success = false;
+                        let count = 0;
+                        const internal = {
+                            flush(value, mode, x) {
+                                for (x = 0; x < count; x++) {
+                                    const listener = listeners[x];
+                                    if (listener) listener[mode](value);
+                                }
+                            },
+                            up(listener, x, z, current) {
+                                for (x = 0, z = buffer.length; x < z; x++) {
+                                    current = buffer[x];
+                                    if (!alive && x === z - 1) listener[success ? "return" : "throw"](current);
+                                    else listener.next(current);
+                                }
+                            },
+                            on(listener, temp = 0) {
+                                let subscribed = alive;
+                                if (alive) {
+                                    for (temp = 0; temp < count; temp++)
+                                        if (!listeners[temp]) break;
+                                    if (temp === count) count++;
+                                    listeners[temp] = listener;
+                                }
+                                internal.up(listener);
+                                return () => {
+                                    if (alive && subscribed) {
+                                        subscribed = false;
+                                        listeners[temp] = void 0;
+                                        while (count > 0 && !listeners[count - 1]) count--;
+                                        listeners.length = count;
+                                    }
+                                };
+                            }
+                        };
+                        return {
+                            __SEROVAL_STREAM__: true,
+                            on(listener) {
+                                return internal.on(listener);
+                            },
+                            next(value) {
+                                if (alive) {
+                                    buffer.push(value);
+                                    internal.flush(value, "next");
+                                }
+                            },
+                            throw (value) {
+                                if (alive) {
+                                    buffer.push(value);
+                                    internal.flush(value, "throw");
+                                    alive = false;
+                                    success = false;
+                                    listeners.length = 0;
+                                }
+                            },
+                            return (value) {
+                                if (alive) {
+                                    buffer.push(value);
+                                    internal.flush(value, "return");
+                                    alive = false;
+                                    success = true;
+                                    listeners.length = 0;
+                                }
+                            }
+                        };
+                    })())
+                }
+            }
+        })($R["tsr"]); {
+            let s = document.currentScript,
+                p;
+            while ((p = s.previousElementSibling) && p.hasAttribute('data-tsr-stream-part')) p.remove();
+            s.remove()
+        }
+    </script>
+    <script type="module" async="" src="/assets/index-BnKzpX9I.js"></script>
+    <script>
+        document.currentScript.remove(); /*$tsr-stream-boundary*/
+    </script>
+    <script>
+        ($R => $R[20].return(void 0))($R["tsr"]);
+        $_TSR.e();
+        document.currentScript.remove()
+    </script>
+</body>
+
+</html>
